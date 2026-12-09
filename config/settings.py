@@ -6,7 +6,13 @@ SECRET_KEY = "django-insecure-javohir-data-dev-key-change-in-production"
 
 DEBUG = True
 
-ALLOWED_HOSTS = ["*", "localhost", "127.0.0.1"]
+ALLOWED_HOSTS = [
+    "*",
+    "localhost",
+    "127.0.0.1",
+    "datajavokhir.pythonanywhere.com",
+    "www.datajavokhir.pythonanywhere.com",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -84,7 +90,7 @@ COURSES_URL = "https://codewith.pythonanywhere.com/courses/"
 PHONE = "+998 90 446 42 49"
 PHONE_TEL = "tel:+998904464249"
 LINKEDIN = "https://www.linkedin.com/in/javohir-orziqulov-bab0161b3/"
-GITHUB = "https://github.com/Orziqulov-Javohir"
+GITHUB = "https://github.com/upworkjava-a11y"
 HACKERRANK_SQL = "https://www.hackerrank.com/certificates/6709ae3325a3"
 COURSERA_GDA = "https://www.coursera.org/account/accomplishments/professional-cert/ITO743HHQR53"
 STUDENT_HACKERRANK_LOBAR = "https://www.hackerrank.com/certificates/34d964323082"

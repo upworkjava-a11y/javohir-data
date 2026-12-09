@@ -272,8 +272,15 @@ a { color: inherit; text-decoration: none; }
 }
 .welcome__brand { margin: 0 0 6px; color: var(--teal); font-family: var(--serif); }
 .welcome h2 { margin: 0; font-family: var(--serif); font-size: 1.7rem; }
-.welcome__lead { margin: 10px 0 0; color: rgba(234,248,246,.75); }
-.welcome__list { margin: 16px 0 0; padding-left: 18px; color: rgba(234,248,246,.85); }
+.welcome__lead { margin: 10px 0 0; color: rgba(234,248,246,.82); font-size: 1.02rem; line-height: 1.45; }
+.welcome__chips {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;
+}
+.welcome__chips span {
+  padding: 5px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700;
+  background: rgba(30,200,184,.14); color: var(--teal); border: 1px solid rgba(30,200,184,.3);
+}
+.welcome__list { margin: 16px 0 0; padding-left: 18px; color: rgba(234,248,246,.88); display: grid; gap: 6px; }
 .welcome__actions { display: grid; gap: 10px; margin-top: 20px; }
 
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }

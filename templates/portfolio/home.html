@@ -12,6 +12,7 @@
       <a href="#certs">{{ t.nav_certs }}</a>
       <a href="#results">{{ t.nav_results }}</a>
       <a href="#plan">{{ t.nav_plan }}</a>
+      <a href="#backend-plan">{{ t.nav_backend }}</a>
       <a href="#contact">{{ t.nav_contact }}</a>
     </nav>
     <div class="nav__actions">
@@ -31,6 +32,7 @@
     <a href="#certs">{{ t.nav_certs }}</a>
     <a href="#results">{{ t.nav_results }}</a>
     <a href="#plan">{{ t.nav_plan }}</a>
+    <a href="#backend-plan">{{ t.nav_backend }}</a>
     <a href="#contact">{{ t.nav_contact }}</a>
     <a class="btn btn--primary" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}</a>
     <a class="btn btn--ghost-dark" href="{{ courses_url }}" target="_blank" rel="noopener">{{ t.cta_courses }}</a>
@@ -287,6 +289,43 @@
     </div>
   </section>
 
+  <section class="section" id="backend-plan">
+    <div class="section__head reveal">
+      <h2>{{ t.backend_title }}</h2>
+      <p>{{ t.backend_lead }}</p>
+      <p class="plan-path">{{ t.backend_path }}</p>
+    </div>
+    <div class="weeks">
+      <details class="week reveal" open>
+        <summary><span>1</span> {{ t.bm1_title }}</summary>
+        <p>{{ t.bm1_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>2</span> {{ t.bm2_title }}</summary>
+        <p>{{ t.bm2_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>3</span> {{ t.bm3_title }}</summary>
+        <p>{{ t.bm3_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>4</span> {{ t.bm4_title }}</summary>
+        <p>{{ t.bm4_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>5</span> {{ t.bm5_title }}</summary>
+        <p>{{ t.bm5_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>6</span> {{ t.bm6_title }}</summary>
+        <p>{{ t.bm6_text }}</p>
+      </details>
+    </div>
+    <div class="center-cta reveal">
+      <a class="btn btn--primary" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}</a>
+    </div>
+  </section>
+
   <section class="section" id="steps">
     <div class="section__head reveal">
       <h2>{{ t.steps_title }}</h2>
@@ -349,13 +388,18 @@
   <p class="welcome__brand">{{ t.brand }}</p>
   <h2 id="welcome-title">{{ t.welcome_title }}</h2>
   <p class="welcome__lead">{{ t.welcome_lead }}</p>
+  <div class="welcome__chips">
+    <span>Python</span><span>SQL</span><span>Data</span><span>Django</span><span>PostgreSQL</span>
+  </div>
   <ul class="welcome__list">
-    <li>{{ t.trust_sql }}</li>
-    <li>{{ t.results_title }}</li>
-    <li>{{ t.courses_title }}</li>
+    <li>{{ t.welcome_b1 }}</li>
+    <li>{{ t.welcome_b2 }}</li>
+    <li>{{ t.welcome_b3 }}</li>
+    <li>{{ t.welcome_b4 }}</li>
   </ul>
   <div class="welcome__actions">
     <a class="btn btn--primary" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}</a>
+    <a class="btn btn--ghost" href="#backend-plan" data-welcome-close>{{ t.nav_backend }}</a>
     <button type="button" class="btn btn--ghost" data-welcome-close>{{ t.welcome_continue }}</button>
   </div>
 </dialog>

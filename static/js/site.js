@@ -51,7 +51,7 @@
   }
 
   const welcome = document.querySelector("[data-welcome]");
-  const KEY = "javohir_welcome_seen_v1";
+  const KEY = "javohir_welcome_seen_v2";
   const closeWelcome = () => {
     if (!welcome) return;
     try {
@@ -73,7 +73,10 @@
     }
     welcome.querySelectorAll("[data-welcome-close]").forEach((el) => {
       el.addEventListener("click", (e) => {
-        e.preventDefault();
+        const href = el.getAttribute("href") || "";
+        if (!(el.tagName === "A" && href.startsWith("#"))) {
+          e.preventDefault();
+        }
         closeWelcome();
       });
     });

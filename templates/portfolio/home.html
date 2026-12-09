@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">{{ t.brand }}</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#courses">{{ t.nav_courses }}</a>
+      <a href="#experience">{{ t.nav_experience }}</a>
+      <a href="#skills">{{ t.nav_skills }}</a>
+      <a href="#certs">{{ t.nav_certs }}</a>
+      <a href="#results">{{ t.nav_results }}</a>
+      <a href="#plan">{{ t.nav_plan }}</a>
+      <a href="#contact">{{ t.nav_contact }}</a>
+    </nav>
+    <div class="nav__actions">
+      <div class="lang" role="group" aria-label="Language">
+        {% for code in supported_langs %}
+          <a class="lang__btn{% if code == lang %} is-active{% endif %}" href="{% url 'set_language' code %}?next=/" data-lang="{{ code }}">{{ code|upper }}</a>
+        {% endfor %}
+      </div>
+      <a class="btn btn--primary btn--sm nav__cta" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}</a>
+      <button class="nav__burger" type="button" aria-expanded="false" data-menu-toggle aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav__drawer" data-menu-drawer hidden>
+    <a href="#courses">{{ t.nav_courses }}</a>
+    <a href="#experience">{{ t.nav_experience }}</a>
+    <a href="#skills">{{ t.nav_skills }}</a>
+    <a href="#certs">{{ t.nav_certs }}</a>
+    <a href="#results">{{ t.nav_results }}</a>
+    <a href="#plan">{{ t.nav_plan }}</a>
+    <a href="#contact">{{ t.nav_contact }}</a>
+    <a class="btn btn--primary" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}</a>
+    <a class="btn btn--ghost-dark" href="{{ courses_url }}" target="_blank" rel="noopener">{{ t.cta_courses }}</a>
+  </div>
+</header>
+
+<main>
+  <div class="first-screen">
+    <section class="hero">
+      <div class="hero__glow"></div>
+      <div class="hero__content reveal">
+        <p class="hero__kicker">{{ t.hero_kicker }}</p>
+        <h1 class="hero__brand">{{ t.brand }}</h1>
+        <p class="hero__name">{{ t.about_name }}</p>
+        <p class="hero__headline">{{ t.hero_headline }}</p>
+        <p class="hero__support">{{ t.hero_support }}</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}</a>
+          <a class="btn btn--ghost" href="{{ courses_url }}" target="_blank" rel="noopener">{{ t.cta_courses }}</a>
+          <a class="btn btn--ghost" href="{{ telegram_channel }}" target="_blank" rel="noopener">{{ t.cta_channel }}</a>
+        </div>
+        <p class="hero__note">{{ t.hero_note }}</p>
+      </div>
+    </section>
+    <section class="trust" aria-label="Trust">
+      <p>{{ t.trust_bank }}</p>
+      <p>{{ t.trust_nmmc }}</p>
+      <p class="trust__hot">{{ t.trust_sql }}</p>
+      <p>{{ t.trust_gda }}</p>
+    </section>
+  </div>
+
+  <section class="section" id="courses">
+    <div class="section__head reveal">
+      <h2>{{ t.courses_title }}</h2>
+      <p>{{ t.courses_lead }}</p>
+    </div>
+    <div class="path-grid reveal">
+      <a class="path" href="{{ courses_url }}" target="_blank" rel="noopener">
+        <h3>{{ t.courses_split_self }}</h3>
+        <span>{{ courses_url }}</span>
+      </a>
+      <a class="path" href="{{ telegram_dm }}" target="_blank" rel="noopener">
+        <h3>{{ t.courses_split_mentor }}</h3>
+        <span>{{ telegram_dm_handle }}</span>
+      </a>
+      <a class="path" href="{{ telegram_channel }}" target="_blank" rel="noopener">
+        <h3>{{ t.courses_split_channel }}</h3>
+        <span>{{ telegram_channel_handle }}</span>
+      </a>
+    </div>
+    <div class="center-cta reveal">
+      <a class="btn btn--primary btn--lg" href="{{ courses_url }}" target="_blank" rel="noopener">{{ t.cta_courses }}</a>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="experience">
+    <div class="section__head reveal">
+      <h2>{{ t.exp_title }}</h2>
+      <p>{{ t.exp_lead }}</p>
+    </div>
+    <ol class="timeline">
+      <li class="reveal">
+        <p class="timeline__dates">{{ t.exp1_dates }} · {{ t.exp1_place }}</p>
+        <h3>{{ t.exp1_role }}</h3>
+        <p class="timeline__co">{{ t.exp1_co }}</p>
+        <p>{{ t.exp1_text }}</p>
+      </li>
+      <li class="reveal">
+        <p class="timeline__dates">{{ t.exp2_dates }} · {{ t.exp2_place }}</p>
+        <h3>{{ t.exp2_role }}</h3>
+        <p class="timeline__co">{{ t.exp2_co }}</p>
+        <p>{{ t.exp2_text }}</p>
+      </li>
+      <li class="reveal">
+        <p class="timeline__dates">{{ t.exp3_dates }} · {{ t.exp3_place }}</p>
+        <h3>{{ t.exp3_role }}</h3>
+        <p class="timeline__co">{{ t.exp3_co }}</p>
+        <p>{{ t.exp3_text }}</p>
+      </li>
+    </ol>
+    <div class="edu reveal">
+      <h3>{{ t.edu_title }}</h3>
+      <p class="timeline__co">{{ t.edu_school }}</p>
+      <p>{{ t.edu_degree }}</p>
+      <p class="timeline__dates">{{ t.edu_dates }}</p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section__head reveal">
+      <h2>{{ t.skills_title }}</h2>
+    </div>
+    <div class="skills">
+      <article class="reveal">
+        <h3>{{ t.skills_core }}</h3>
+        <ul>
+          <li>SQL (Advanced) · PostgreSQL</li>
+          <li>Python · Pandas · ETL</li>
+          <li>Power BI · DAX · dashboards</li>
+          <li>OpenCV · YOLOv7 · PPE CV</li>
+        </ul>
+      </article>
+      <article class="reveal">
+        <h3>{{ t.skills_support }}</h3>
+        <ul>
+          <li>Data cleaning · JSON · APIs</li>
+          <li>HR / ecology reporting</li>
+          <li>{{ t.proof_leetcode }}</li>
+        </ul>
+      </article>
+      <article class="reveal">
+        <h3>{{ t.skills_langs }}</h3>
+        <ul>
+          <li>{{ t.skill_uz }}</li>
+          <li>{{ t.skill_ru }}</li>
+          <li>{{ t.skill_en }}</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--ink" id="certs">
+    <div class="section__head reveal">
+      <h2>{{ t.certs_title }}</h2>
+      <p>{{ t.certs_lead }}</p>
+    </div>
+    <div class="certs">
+      <article class="cert reveal">
+        <h3>{{ t.cert_sql_name }}</h3>
+        <p>{{ t.cert_sql_meta }}</p>
+        <p class="cert__topics">{{ t.cert_sql_topics }}</p>
+        <a href="{{ hackerrank_sql }}" target="_blank" rel="noopener">{{ t.cert_verify }} →</a>
+      </article>
+      <article class="cert reveal">
+        <h3>{{ t.cert_gda_name }}</h3>
+        <p>{{ t.cert_gda_meta }}</p>
+        <a href="{{ coursera_gda }}" target="_blank" rel="noopener">{{ t.cert_verify }} →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="section__head reveal">
+      <h2>{{ t.results_title }}</h2>
+      <p>{{ t.results_lead }}</p>
+    </div>
+    <div class="results">
+      <article class="result reveal">
+        <img src="{% static 'img/students/umidjon-meros.jpg' %}" alt="{{ t.img_umidjon }}" loading="lazy">
+        <h3>{{ t.r1_title }}</h3>
+        <p>{{ t.r1_text }}</p>
+        <p class="result__tags">{{ t.r1_tags }}</p>
+      </article>
+      <article class="result reveal">
+        <img src="{% static 'img/students/sarvinoz-uzcard.png' %}" alt="{{ t.img_sarvinoz }}" loading="lazy">
+        <h3>{{ t.r2_title }}</h3>
+        <p>{{ t.r2_text }}</p>
+        <p class="result__tags">{{ t.r2_tags }}</p>
+      </article>
+      <article class="result result--wide reveal">
+        <img src="{% static 'img/students/restoran-vbl.jpg' %}" alt="{{ t.img_dash }}" loading="lazy">
+        <h3>{{ t.r3_title }}</h3>
+        <p>{{ t.r3_text }}</p>
+        <p class="result__tags">{{ t.r3_tags }}</p>
+      </article>
+      <article class="result reveal">
+        <a href="{{ student_hackerrank_lobar }}" target="_blank" rel="noopener">
+          <img src="{% static 'img/students/lobar-sql.png' %}" alt="{{ t.img_lobar }}" loading="lazy">
+        </a>
+        <h3>{{ t.r4_title }}</h3>
+        <p>{{ t.r4_text }}</p>
+        <p class="result__tags">{{ t.r4_tags }}</p>
+        <a class="result__link" href="{{ student_hackerrank_lobar }}" target="_blank" rel="noopener">{{ t.r4_verify }} →</a>
+      </article>
+    </div>
+    <div class="center-cta reveal">
+      <a class="btn btn--primary" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.results_cta }}</a>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="plan">
+    <div class="section__head reveal">
+      <h2>{{ t.plan_title }}</h2>
+      <p>{{ t.plan_lead }}</p>
+      <p class="plan-path">{{ t.plan_path }}</p>
+    </div>
+    <div class="weeks">
+      <details class="week reveal" open>
+        <summary><span>1</span> {{ t.w1_title }}</summary>
+        <p>{{ t.w1_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>2</span> {{ t.w2_title }}</summary>
+        <p>{{ t.w2_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>3</span> {{ t.w3_title }}</summary>
+        <p>{{ t.w3_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>4</span> {{ t.w4_title }}</summary>
+        <p>{{ t.w4_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>5</span> {{ t.w5_title }}</summary>
+        <p>{{ t.w5_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>6</span> {{ t.w6_title }}</summary>
+        <p>{{ t.w6_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>7</span> {{ t.w7_title }}</summary>
+        <p>{{ t.w7_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>8</span> {{ t.w8_title }}</summary>
+        <p>{{ t.w8_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>9</span> {{ t.w9_title }}</summary>
+        <p>{{ t.w9_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>10</span> {{ t.w10_title }}</summary>
+        <p>{{ t.w10_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>11</span> {{ t.w11_title }}</summary>
+        <p>{{ t.w11_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>12</span> {{ t.w12_title }}</summary>
+        <p>{{ t.w12_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>13</span> {{ t.w13_title }}</summary>
+        <p>{{ t.w13_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>14</span> {{ t.w14_title }}</summary>
+        <p>{{ t.w14_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>15</span> {{ t.w15_title }}</summary>
+        <p>{{ t.w15_text }}</p>
+      </details>
+      <details class="week reveal">
+        <summary><span>16</span> {{ t.w16_title }}</summary>
+        <p>{{ t.w16_text }}</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="section__head reveal">
+      <h2>{{ t.steps_title }}</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><div><h3>{{ t.step1_title }}</h3><p>{{ t.step1_text }}</p></div></li>
+      <li class="reveal"><span>2</span><div><h3>{{ t.step2_title }}</h3><p>{{ t.step2_text }}</p></div></li>
+      <li class="reveal"><span>3</span><div><h3>{{ t.step3_title }}</h3><p>{{ t.step3_text }}</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about reveal">
+      <h2>{{ t.about_title }}</h2>
+      <p class="about__name">{{ t.about_name }}</p>
+      <p>{{ t.about_bio }}</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section__head reveal"><h2>{{ t.faq_title }}</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>{{ t.faq1_q }}</summary><p>{{ t.faq1_a }}</p></details>
+      <details class="reveal"><summary>{{ t.faq2_q }}</summary><p>{{ t.faq2_a }}</p></details>
+      <details class="reveal"><summary>{{ t.faq3_q }}</summary><p>{{ t.faq3_a }}</p></details>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact__panel reveal">
+      <h2>{{ t.contact_title }}</h2>
+      <p>{{ t.contact_lead }}</p>
+      <div class="contact__actions">
+        <a class="btn btn--primary btn--lg" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}<span>{{ telegram_dm_handle }}</span></a>
+        <a class="btn btn--ghost" href="{{ telegram_channel }}" target="_blank" rel="noopener">{{ t.cta_channel }}</a>
+        <a class="btn btn--ghost" href="{{ courses_url }}" target="_blank" rel="noopener">{{ t.cta_courses }}</a>
+        <a class="btn btn--ghost" href="{{ phone_tel }}">{{ t.cta_call }} · {{ phone }}</a>
+      </div>
+      <p class="contact__links">
+        <a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="{{ github }}" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>{{ t.footer_copy }}</p>
+  <p>
+    <a href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ telegram_dm_handle }}</a> ·
+    <a href="{{ telegram_channel }}" target="_blank" rel="noopener">{{ telegram_channel_handle }}</a> ·
+    <a href="{{ courses_url }}" target="_blank" rel="noopener">{{ t.nav_courses }}</a> ·
+    <a href="{{ phone_tel }}">{{ phone }}</a>
+  </p>
+  <p>© {% now "Y" %} · {{ t.footer_rights }}</p>
+</footer>
+
+<dialog class="welcome" data-welcome aria-labelledby="welcome-title">
+  <button type="button" class="welcome__x" data-welcome-close aria-label="{{ t.welcome_close }}">×</button>
+  <p class="welcome__brand">{{ t.brand }}</p>
+  <h2 id="welcome-title">{{ t.welcome_title }}</h2>
+  <p class="welcome__lead">{{ t.welcome_lead }}</p>
+  <ul class="welcome__list">
+    <li>{{ t.trust_sql }}</li>
+    <li>{{ t.results_title }}</li>
+    <li>{{ t.courses_title }}</li>
+  </ul>
+  <div class="welcome__actions">
+    <a class="btn btn--primary" href="{{ telegram_dm }}" target="_blank" rel="noopener">{{ t.cta_telegram }}</a>
+    <button type="button" class="btn btn--ghost" data-welcome-close>{{ t.welcome_continue }}</button>
+  </div>
+</dialog>
+{% endblock %}
